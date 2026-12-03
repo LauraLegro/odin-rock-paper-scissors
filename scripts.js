@@ -4,6 +4,7 @@ const rockButton = document.querySelector("#rock");
 const scissorsButton = document.querySelector("#scissors");
 const paperButton = document.querySelector("#paper");
 const results = document.querySelector("#results");
+const score = document.querySelector("#score");
 
 rockButton.addEventListener("click", () => {
   playRound("rock");
@@ -28,13 +29,22 @@ function game() {
 }
 
 function playRound(playerSelection) {
-  //const playerSelection = playerChoice();
+  if (isGameOver()) {
+    return;
+  }
   const computerSelection = computerChoice();
   //  console.log(computerSelection);
   const winner = checkWinner(playerSelection, computerSelection);
   //  console.log(winner);
   winners.push(winner);
   logRound(playerSelection, computerSelection, winner, winners.length);
+  logWins();
+}
+
+function isGameOver() {
+  const playerWins = winners.filter((item) => item == "Player").length;
+  const computerWins = winners.filter((item) => item == "Computer").length;
+  return playerWins === 5 || computerWins === 5;
 }
 
 function playerChoice() {
@@ -85,19 +95,23 @@ function logWins() {
   let playerWins = winners.filter((item) => item == "Player").length;
   let computerWins = winners.filter((item) => item == "Computer").length;
   let ties = winners.filter((item) => item == "Tie").length;
-  console.log("Results:");
-  console.log("Player Wins:", playerWins);
-  console.log("Computer Wins:", computerWins);
-  console.log("Ties:", ties);
+  // console.log("Results:");
+  // console.log("Player Wins:", playerWins);
+  // console.log("Computer Wins:", computerWins);
+  // console.log("Ties:", ties);
+  score.textContent = `Player: ${playerWins} | Computer: ${computerWins} | Ties: ${ties}`;
+
+  if (playerWins === 5) {
+    const message = document.createElement("h2");
+    message.textContent = "🎉 You won the game!";
+    score.appendChild(message);
+  } else if (computerWins === 5) {
+    const message = document.createElement("h2");
+    message.textContent = "💻 The computer won the game!";
+    score.appendChild(message);
+  }
 }
 
-// function logRound(playerChoice, computerChoice, winner, round) {
-//   console.log("Round:", round);
-//   console.log("Player Chose:", playerChoice);
-//   console.log("Computer Chose:", computerChoice);
-//   console.log(winner, "Won the round");
-//   console.log("--------------------------------------------");
-// }
 function logRound(playerChoice, computerChoice, winner, round) {
   results.textContent = ""; // Clear previous results
   const roundResult = document.createElement("p");
