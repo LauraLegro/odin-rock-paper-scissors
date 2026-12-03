@@ -1,5 +1,20 @@
 const choices = ["rock", "paper", "scissors"];
 const winners = [];
+const rockButton = document.querySelector("#rock");
+const scissorsButton = document.querySelector("#scissors");
+const paperButton = document.querySelector("#paper");
+
+rockButton.addEventListener("click", () => {
+  playRound("rock");
+});
+
+paperButton.addEventListener("click", () => {
+  playRound("paper");
+});
+
+scissorsButton.addEventListener("click", () => {
+  playRound("scissors");
+});
 
 function game() {
   //play the game
@@ -9,17 +24,16 @@ function game() {
     playRound(i);
   }
   logWins();
-  
 }
 
-function playRound(round) {
-  const playerSelection = playerChoice();
+function playRound(playerSelection) {
+  //const playerSelection = playerChoice();
   const computerSelection = computerChoice();
   //  console.log(computerSelection);
   const winner = checkWinner(playerSelection, computerSelection);
   //  console.log(winner);
   winners.push(winner);
-  logRound(playerSelection, computerSelection, winner, round);
+  logRound(playerSelection, computerSelection, winner, winners.length);
 }
 
 function playerChoice() {
@@ -32,7 +46,7 @@ function playerChoice() {
   let check = validateInput(input);
   while (check == false) {
     input = prompt(
-      "Type Rock, Paper, or Scissors. Spelling needs to be exact, but capitalization doesnt matter"
+      "Type Rock, Paper, or Scissors. Spelling needs to be exact, but capitalization doesnt matter",
     );
     while (input == null) {
       input = prompt("Type Rock, Paper, or Scissors");
@@ -83,5 +97,3 @@ function logRound(playerChoice, computerChoice, winner, round) {
   console.log(winner, "Won the round");
   console.log("--------------------------------------------");
 }
-
-
