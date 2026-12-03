@@ -3,6 +3,7 @@ const winners = [];
 const rockButton = document.querySelector("#rock");
 const scissorsButton = document.querySelector("#scissors");
 const paperButton = document.querySelector("#paper");
+const results = document.querySelector("#results");
 
 rockButton.addEventListener("click", () => {
   playRound("rock");
@@ -90,10 +91,31 @@ function logWins() {
   console.log("Ties:", ties);
 }
 
+// function logRound(playerChoice, computerChoice, winner, round) {
+//   console.log("Round:", round);
+//   console.log("Player Chose:", playerChoice);
+//   console.log("Computer Chose:", computerChoice);
+//   console.log(winner, "Won the round");
+//   console.log("--------------------------------------------");
+// }
 function logRound(playerChoice, computerChoice, winner, round) {
-  console.log("Round:", round);
-  console.log("Player Chose:", playerChoice);
-  console.log("Computer Chose:", computerChoice);
-  console.log(winner, "Won the round");
-  console.log("--------------------------------------------");
+  results.textContent = ""; // Clear previous results
+  const roundResult = document.createElement("p");
+  roundResult.textContent = `Round: ${round}`;
+  results.appendChild(roundResult);
+
+  const playerChoiceText = document.createElement("p");
+  playerChoiceText.textContent = `Player Chose: ${playerChoice}`;
+  results.appendChild(playerChoiceText);
+
+  const computerChoiceText = document.createElement("p");
+  computerChoiceText.textContent = `Computer Chose: ${computerChoice}`;
+  results.appendChild(computerChoiceText);
+
+  const winnerText = document.createElement("p");
+  winnerText.textContent = `${winner} Won the round`;
+  results.appendChild(winnerText);
+
+  const separator = document.createElement("hr");
+  results.appendChild(separator);
 }
